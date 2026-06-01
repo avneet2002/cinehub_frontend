@@ -85,10 +85,10 @@ const AdminShowtimeData = ({ isEdit }) => {
           startTime: availableTime[0].startTime,
           endTime: availableTime[0].endTime,
         };
-        await axios.put(`http://localhost:8080/api/showtime/${id}`, updatePayload);
+        await axios.put(`https://cinehub-api-backend.onrender.com/api/showtime/${id}`, updatePayload);
         
         // 🟢 NAYA ADD KIYA: Update hone ke turant baad naya data fetch karke Redux ko do
-        const response = await axios.get("http://localhost:8080/api/showtime");
+        const response = await axios.get("https://cinehub-api-backend.onrender.com/api/showtime");
         dispatch(toFetchShowtimes(response.data));
 
         toast.success("Showtime updated successfully!");
@@ -98,10 +98,10 @@ const AdminShowtimeData = ({ isEdit }) => {
           ...formData,
           times: availableTime,
         };
-        const response = await axios.post(`http://localhost:8080/api/showtime`, newShowtime);
+        const response = await axios.post(`https://cinehub-api-backend.onrender.com/api/showtime`, newShowtime);
         
         // 🟢 NAYA ADD KIYA: Create hone ke baad bhi data fetch karke Redux ko do
-        const getResponse = await axios.get("http://localhost:8080/api/showtime");
+        const getResponse = await axios.get("https://cinehub-api-backend.onrender.com/api/showtime");
         dispatch(toFetchShowtimes(getResponse.data));
 
         toast.success(response.data.message);

@@ -16,7 +16,7 @@ const AdminScreenItem = ({ screen }) => {
   const handleDeleteScreen = async () => {
     try {
       const response = await axios.delete(
-        `http://localhost:8080/api/screen/${screen._id}`
+        `https://cinehub-api-backend.onrender.com/api/screen/${screen._id}`
       );
 
       setModalOpen(false);

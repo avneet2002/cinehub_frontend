@@ -26,7 +26,7 @@ const SignUpPage = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:8080/api/auth/signUp",
+        "https://cinehub-api-backend.onrender.com/api/auth/signUp",
         formData
       );
 

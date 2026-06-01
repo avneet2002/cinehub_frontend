@@ -123,12 +123,12 @@ const AdminConcessionData = ({ isEdit = false }) => {
       let response;
       if (isEdit && id) {
         response = await axios.put(
-          `http://localhost:8080/api/concession/${id}`,
+          `https://cinehub-api-backend.onrender.com/api/concession/${id}`,
           concessionData
         );
       } else {
         response = await axios.post(
-          `http://localhost:8080/api/concession`,
+          `https://cinehub-api-backend.onrender.com/api/concession`,
           concessionData
         );
       }

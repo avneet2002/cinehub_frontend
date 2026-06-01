@@ -16,7 +16,7 @@ const AdminMovieItem = ({ movie }) => {
   const handleRemoveMovie = async () => {
     try {
       const response = await axios.delete(
-        `http://localhost:8080/api/movie/${movie._id}`
+        `https://cinehub-api-backend.onrender.com/api/movie/${movie._id}`
       );
 
       setModalOpen(false);

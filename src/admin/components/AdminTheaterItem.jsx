@@ -16,7 +16,7 @@ const AdminTheaterItem = ({ theater }) => {
   const handleRemoveTheater = async () => {
     try {
       const response = await axios.delete(
-        `http://localhost:8080/api/theater/${theater._id}`
+        `https://cinehub-api-backend.onrender.com/api/theater/${theater._id}`
       );
 
       setIsModalOpen(false);

@@ -24,14 +24,14 @@ const CheckoutPage = () => {
   );
 
   useEffect(() => {
-    fetch("http://localhost:8080/config").then(async (r) => {
+    fetch("https://cinehub-api-backend.onrender.com/config").then(async (r) => {
       const { publishableKey } = await r.json();
       setStripePromise(loadStripe(publishableKey));
     });
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:8080/create-payment-intent", {
+    fetch("https://cinehub-api-backend.onrender.com/create-payment-intent", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

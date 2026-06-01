@@ -19,7 +19,7 @@ const AdminConcessionItem = ({ item }) => {
   const handleRemoveConcession = async () => {
     try {
       const response = await axios.delete(
-        `http://localhost:8080/api/concession/${item._id}`
+        `https://cinehub-api-backend.onrender.com/api/concession/${item._id}`
       );
 
       setIsModalOpen(false);
@@ -37,7 +37,7 @@ const AdminConcessionItem = ({ item }) => {
 
     try {
       const response = await axios.put(
-        `http://localhost:8080/api/concession-stock/${item._id}`,
+        `https://cinehub-api-backend.onrender.com/api/concession-stock/${item._id}`,
         {
           type,
           stock: parseInt(quantity),

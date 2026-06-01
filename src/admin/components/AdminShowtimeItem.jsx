@@ -21,11 +21,11 @@ const AdminShowtimeItem = ({ item }) => {
   const handleDelete = async () => {
     if (window.confirm("Are you sure you want to delete this showtime?")) {
       try {
-        await axios.delete(`http://localhost:8080/api/showtime/${item._id}`);
+        await axios.delete(`https://cinehub-api-backend.onrender.com/api/showtime/${item._id}`);
         toast.success("Showtime deleted successfully!");
         
         // Delete hone ke baad table refresh karne ke liye Redux update
-        const response = await axios.get("http://localhost:8080/api/showtime");
+        const response = await axios.get("https://cinehub-api-backend.onrender.com/api/showtime");
         dispatch(toFetchShowtimes(response.data));
       } catch (error) {
         toast.error(error.response?.data?.message || "Error deleting showtime");

@@ -54,7 +54,7 @@ import AdminUserData from "./admin/pages/AdminUserData";
 
 import { io } from "socket.io-client";
 
-export const socket = io("http://localhost:8080");
+export const socket = io("https://cinehub-api-backend.onrender.com");
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -147,19 +147,19 @@ const App = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const movieResponse = await axios.get("http://localhost:8080/api/movie");
+        const movieResponse = await axios.get("https://cinehub-api-backend.onrender.com/api/movie");
         dispatch(fetchAllMovies(movieResponse.data));
-        const theaterResponse = await axios.get("http://localhost:8080/api/theater");
+        const theaterResponse = await axios.get("https://cinehub-api-backend.onrender.com/api/theater");
         dispatch(toFetchTheaters(theaterResponse.data));
-        const screenResponse = await axios.get("http://localhost:8080/api/screen");
+        const screenResponse = await axios.get("https://cinehub-api-backend.onrender.com/api/screen");
         dispatch(toFetchScreens(screenResponse.data));
-        const showtimeResponse = await axios.get("http://localhost:8080/api/showtime");
+        const showtimeResponse = await axios.get("https://cinehub-api-backend.onrender.com/api/showtime");
         dispatch(toFetchShowtimes(showtimeResponse.data));
-        const concessionResponse = await axios.get("http://localhost:8080/api/concession");
+        const concessionResponse = await axios.get("https://cinehub-api-backend.onrender.com/api/concession");
         dispatch(toFetchConcessions(concessionResponse.data));
-        const bookingResponse = await axios.get("http://localhost:8080/api/booking");
+        const bookingResponse = await axios.get("https://cinehub-api-backend.onrender.com/api/booking");
         dispatch(toFetchBookings(bookingResponse.data));
-        const userResponse = await axios.get("http://localhost:8080/api/user");
+        const userResponse = await axios.get("https://cinehub-api-backend.onrender.com/api/user");
         dispatch(toFetchUsers(userResponse.data));
       } catch (error) {
         toast.error(error.response?.data?.message || error.message);

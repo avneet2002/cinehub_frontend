@@ -163,12 +163,12 @@ const AdminTheaterData = ({ isEdit = false }) => {
       let response;
       if (isEdit && id) {
         response = await axios.put(
-          `http://localhost:8080/api/theater/${id}`,
+          `https://cinehub-api-backend.onrender.com/api/theater/${id}`,
           theaterData
         );
       } else {
         response = await axios.post(
-          `http://localhost:8080/api/theater`,
+          `https://cinehub-api-backend.onrender.com/api/theater`,
           theaterData
         );
       }

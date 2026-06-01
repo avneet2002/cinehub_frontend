@@ -26,7 +26,7 @@ const LoginPage = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:8080/api/auth/login",
+        "https://cinehub-api-backend.onrender.com/api/auth/login",
         formData
       );
 

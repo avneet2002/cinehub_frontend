@@ -27,7 +27,7 @@ const RefundModal = ({ isOpen, isCloseModal, item, showtime }) => {
 
   const refundPayment = async () => {
     try {
-      const response = await axios.post("http://localhost:8080/refund", {
+      const response = await axios.post("https://cinehub-api-backend.onrender.com/refund", {
         paymentIntentId: item?.paymentIntentId,
         amount: item?.totalAmount,
       });
@@ -36,7 +36,7 @@ const RefundModal = ({ isOpen, isCloseModal, item, showtime }) => {
 
       if (response.data.success) {
         const responseBooking = await axios.post(
-          `http://localhost:8080/api/booking-refund/${userId}`,
+          `https://cinehub-api-backend.onrender.com/api/booking-refund/${userId}`,
           {
             showtimeId: item?.showtimeId,
             ticket: item?.ticket,

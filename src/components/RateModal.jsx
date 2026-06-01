@@ -32,7 +32,7 @@ const RateModal = ({ isOpen, isClose, item, movie }) => {
   const handleSubmit = async () => {
     try {
       const response = await axios.put(
-        `http://localhost:8080/api/booking/${userId}`,
+        `https://cinehub-api-backend.onrender.com/api/booking/${userId}`,
         {
           bookingId: item._id,
           rating: ratings,

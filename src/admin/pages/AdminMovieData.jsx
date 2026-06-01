@@ -207,12 +207,12 @@ const AdminMovieData = ({ isEdit = false }) => {
       let response;
       if (isEdit && id) {
         response = await axios.put(
-          `http://localhost:8080/api/movie/${id}`,
+          `https://cinehub-api-backend.onrender.com/api/movie/${id}`,
           parsedData
         );
       } else {
         response = await axios.post(
-          "http://localhost:8080/api/movie",
+          "https://cinehub-api-backend.onrender.com/api/movie",
           parsedData
         );
       }

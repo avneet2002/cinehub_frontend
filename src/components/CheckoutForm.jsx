@@ -69,7 +69,7 @@ const CheckOutForm = () => {
 
     if (!error && paymentIntent && paymentIntent.status === "succeeded") {
       const response = await axios.post(
-        `http://localhost:8080/api/booking/${userId}`,
+        `https://cinehub-api-backend.onrender.com/api/booking/${userId}`,
         { ...bookingData, paymentIntentId: paymentIntent.id }
       );
 

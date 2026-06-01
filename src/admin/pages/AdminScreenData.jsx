@@ -57,12 +57,12 @@ const AdminScreenData = ({ isEdit = false }) => {
       let response;
       if (isEdit && id) {
         response = await axios.put(
-          `http://localhost:8080/api/screen/${id}`,
+          `https://cinehub-api-backend.onrender.com/api/screen/${id}`,
           screenData
         );
       } else {
         response = await axios.post(
-          `http://localhost:8080/api/screen`,
+          `https://cinehub-api-backend.onrender.com/api/screen`,
           screenData
         );
       }
